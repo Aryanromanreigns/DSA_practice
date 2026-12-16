@@ -1,23 +1,15 @@
 class Solution {
-    public int mostWordsFound(String[] sentences) {
-        int n = sentences.length;
-        // int cnt = 0;
-        int maxi = 0;
+    public int mostWordsFound(String[] sen) {
+        int n = sen.length;
+        int cnt = 0;
+
+        int maxi = cnt;
 
         for(int i = 0 ; i < n ; i++){
-            String s = sentences[i];
-            int cnt = 1;
-
-            for(int j = 0 ; j < s.length() ; j++){
-                if(s.charAt(j) == ' '){
-                    cnt++;
-                }
-            }
-            maxi = Math.max(maxi , cnt);
+            String[] arr = sen[i].split(" ");
+            maxi = Math.max(maxi , arr.length);
         }
-
         return maxi;
-
         
     }
 }
