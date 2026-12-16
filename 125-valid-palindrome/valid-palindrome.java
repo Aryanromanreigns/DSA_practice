@@ -1,7 +1,8 @@
 class Solution {
     public boolean isPalindrome(String s) {
-        StringBuilder ans = new StringBuilder();
         int n = s.length();
+        StringBuilder ans = new StringBuilder();
+
 
         for(int i = 0 ; i < n ; i++){
             char ch = s.charAt(i);
@@ -10,17 +11,25 @@ class Solution {
             }
         }
 
-        int i = 0;
-        int si = ans.length()-1;
 
-        while(i < si){
-            if(ans.charAt(i) != ans.charAt(si)){
+        int st = 0;
+        int end = ans.length()-1;
+
+        while(st < end){
+            char stt = ans.charAt(st);
+            char endd = ans.charAt(end);
+
+            if(stt != endd){
                 return false;
             }
-            i++;
-            si--;
+
+            st++;
+            end--;
         }
+
         return true;
+
+
 
         
     }
