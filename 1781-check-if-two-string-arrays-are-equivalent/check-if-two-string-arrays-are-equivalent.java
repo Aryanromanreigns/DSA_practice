@@ -3,33 +3,42 @@ class Solution {
         int n = word1.length;
         int m = word2.length;
 
-        
-
-        String first = "";
-        String second = "";
+        StringBuilder one = new StringBuilder();
+        StringBuilder two = new StringBuilder();
 
         for(int i = 0 ; i < n ; i++){
-            first += word1[i];
+            one.append(word1[i]);
         }
+
         for(int i = 0 ; i < m ; i++){
-            second += word2[i];
+            two.append(word2[i]);
         }
 
-        int nn = first.length();
-        int mm = second.length();
+        int i = 0 , j = 0;
+        int nn = one.length();
+        int mm = two.length();
 
-        if(nn != mm)return false;
-        int i = 0;
-        int j = 0;
+        if(nn != mm){
+            return false;
+        }
 
         while(i < nn && j < mm){
-            if(first.charAt(i) != second.charAt(j)){
+            char first = one.charAt(i);
+            char second = two.charAt(j);
+
+            if(first != second){
                 return false;
             }
+
             i++;
             j++;
         }
+
         return true;
+
+
+
+        
         
     }
 }
