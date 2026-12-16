@@ -1,24 +1,24 @@
 class Solution {
     public String truncateSentence(String s, int k) {
         int n = s.length();
-
         StringBuilder ans = new StringBuilder();
 
         for(int i = 0 ; i < n ; i++){
-            if(k > 0){
-                if(s.charAt(i) == ' '){
-                    if(k > 1)
-                    ans.append(' ');
-                    k--;
+            char ch = s.charAt(i);
+            if(ch == ' '){
+                k--;
+                if(k == 0){
+                    break;
                 }
-                else{
-                    ans.append(s.charAt(i));
-                }
+                ans.append(' ');
             }
             else{
-                break;
+                ans.append(ch);
             }
+
         }
+
+
         return ans.toString();
         
     }
