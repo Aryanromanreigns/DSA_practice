@@ -1,35 +1,50 @@
 class Solution {
-    public String interpret(String command) {
-        Deque<Character>st = new ArrayDeque<>();
-        int n = command.length();
+    public String interpret(String s) {
+        // PriorityQueue stack = new PriorityQueue();
+        Stack<Character>st = new Stack<>();
+        StringBuilder ans = new StringBuilder();
 
-        for(int i = 0; i < n ; i++){
-            char ch = command.charAt(i);
-            if(!st.isEmpty() && st.peek() == '(' && ch == ')'){
-                st.pop();
-                st.push('o');
+        int n = s.length();
+        for(int i = 0 ; i < n; i++){
+            if(!st.isEmpty()){
+                if(st.peek() == '(' && s.charAt(i) == ')'){
+                    st.pop();
+                    st.add('o');
+                }
             }
-            else if(!st.isEmpty() && st.peek() == '(' && ch != ')'){
-                st.pop();
-                st.push(ch);
-            }else if(ch != ')'){
-                st.push(ch);
+            if(s.charAt(i) == ')'){
+                continue;
             }
+            else
+            st.add(s.charAt(i));
         }
-
-        
-
-        int nn = st.size();
-        char[] ans = new char[nn];
-        int ind = nn-1;
-
+        int ind = 0;
         while(!st.isEmpty()){
-            ans[ind] = st.peek();
-            st.pop();
-            ind--;
+            if(st.peek() == '(' ){
+                st.pop();
+            }
+            else{
+                ans.append(st.peek());
+                st.pop();
+            }
         }
 
-        return new String(ans);
+        int stt = 0;
+        int end = ans.length()-1;
+
+        while(stt < end){
+            char temp = ans.charAt(stt);
+            ans.setCharAt(stt , ans.charAt(end));
+            ans.setCharAt(end , temp);
+
+            stt++;
+            end--;
+        }
+
+        return ans.toString();
+
+
+
         
     }
 }
