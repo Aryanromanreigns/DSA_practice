@@ -1,36 +1,38 @@
 class Solution {
-    public void func(StringBuilder ans , int k , int last){
-        while(k < last){
-            char temp = ans.charAt(k);
-            ans.setCharAt(k , ans.charAt(last));
-            ans.setCharAt(last , temp);
+    public String func(int l , int r , StringBuilder s){
+        while(l < r){
+            char temp = s.charAt(l);
+            s.setCharAt(l , s.charAt(r));
+            s.setCharAt(r , temp);
 
-            k++;
-            last--;
+            l++;
+            r--;
         }
-
+        return s.toString();
     }
     public String reverseWords(String s) {
         int n = s.length();
-        StringBuilder ans = new StringBuilder();
-        int k = 0;
-        // int last = 0;
+        int l = 0;
+        StringBuilder str = new StringBuilder();
 
-        for(int i = 0 ; i < n ; i++){
-            char ch = s.charAt(i);
-            if(ch == ' '){
-                int last = ans.length()-1;
-                func(ans , k , last);
-                ans.append(' ');
-                k = i+1;
-            
-            }
-            else{
-                ans.append(ch);
+        for(int i = 0 ; i < n; i++){
+            if(s.charAt(i) == ' '){
+                func(l , i-1 , str);
+                str.append(' ');
+                l = i+1;
+
+            }else{
+                str.append(s.charAt(i));
+
             }
         }
-        func(ans , k , ans.length()-1);
-        return ans.toString();
+
+        func(l , n-1 , str);
+
+        return str.toString();
+
+
+        
         
     }
 }
