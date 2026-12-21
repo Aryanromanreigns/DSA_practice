@@ -12,18 +12,20 @@ class Solution {
             mpp.put(ch , mpp.getOrDefault(ch , 0)+1);
 
             while(mpp.get(ch) > 1){
-                mpp.put(s.charAt(low) , mpp.get(s.charAt(low))-1);
+                char chh = s.charAt(low);
+                mpp.put(chh , mpp.get(chh)-1);
                 low++;
 
-                if(mpp.get(ch) == 0){
-                    mpp.remove(ch);
+                if(mpp.get(chh) == 0){
+                    mpp.remove(chh);
                 }
+           
             }
+
             maxi = Math.max(maxi , high - low + 1);
             high++;
-
-
         }
+
         return maxi;
         
     }
