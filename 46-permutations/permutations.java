@@ -1,38 +1,35 @@
 class Solution {
-    public void func(int[] nums , List<List<Integer>> ans , List<Integer>temp , boolean[] check){
+    public void func(int[] nums , List<List<Integer>>ans , ArrayList<Integer>temp , int ind , int[] vis){
         if(temp.size() == nums.length){
             ans.add(new ArrayList<>(temp));
             return ;
         }
 
-        for(int i = 0 ; i < nums.length ; i++){
-            
-            if(!check[i]){
-
-            temp.add(nums[i]);
-            
-            check[i] = true;
-            func(nums , ans , temp , check);
-
-            temp.remove(temp.size() - 1);
-            check[i] = false;
-
-            }
+        if(ind == nums.length){
+            return ;
         }
 
-        
+        if( vis[ind] == -1 ){
+            vis[ind] = 1;
+            temp.add(nums[ind]);
+            func(nums , ans , temp , 0 , vis);
+            temp.remove(temp.size()-1);
+            vis[ind] = -1;
+        }
+        func(nums , ans , temp , ind + 1 , vis);
 
 
     }
     public List<List<Integer>> permute(int[] nums) {
-        int n = nums.length;
-        List<List<Integer>> ans = new ArrayList<>();
-        List<Integer>temp = new ArrayList<>();
-        boolean[] check = new boolean[n];
+        List<List<Integer>>ans = new ArrayList<>();
+        ArrayList<Integer>temp = new ArrayList<>();
+        int[] vis = new int[nums.length];
+        for(int i = 0 ; i < nums.length; i++){
+            vis[i] = -1;
+        }
 
-        func(nums , ans , temp , check);
+        func(nums , ans , temp , 0 , vis);
 
         return ans;
-        
     }
 }
