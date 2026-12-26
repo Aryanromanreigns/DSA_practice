@@ -1,24 +1,35 @@
 class Solution {
-    public int func(int[] nums , int ind , int[] dp){
-        if(ind < 0) return 0;
-        if(ind == 0) return nums[ind];
+    public int func(int[] nums ,  int[] dp){
+        // if(ind < 0) return 0;
+        // if(ind == 0) return nums[ind];
 
-        if(dp[ind] != -1){
-            return dp[ind];
-        }
+
+
+        // if(dp[ind] != -1){
+        //     return dp[ind];
+        // }
+
+        dp[0] = nums[0];
         
 
         int pick = Integer.MIN_VALUE;
-        if(ind - 1 >= 0)
-        pick = nums[ind] + func(nums , ind-2 , dp);
-        int notpick = func(nums , ind-1 , dp);
+        int notpick = Integer.MIN_VALUE;
+        int maxvalue = 0;
+        for(int ind = 1 ; ind < nums.length; ind++){
+    
+        pick = nums[ind] ;
+        if(ind > 1)
+        pick += dp[ind-2];
+        notpick = dp[ind-1];
 
-        return dp[ind] = Math.max(pick , notpick);
+        dp[ind] = Math.max(pick , notpick);
+        }
+        return dp[nums.length-1] ;
     }
     public int rob(int[] nums) {
         int[] dp = new int[nums.length];
         Arrays.fill(dp , -1);
-        return func(nums , nums.length-1 , dp);
+        return func(nums , dp);
         
     }
 }
