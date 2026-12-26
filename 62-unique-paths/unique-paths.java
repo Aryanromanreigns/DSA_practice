@@ -1,10 +1,9 @@
 class Solution {
-    public int func(int i , int j , int m , int n , int[][] dp){
-        if(i >= m || j >= n){
+    public int func(int i , int j , int[][] dp){
+        if(i < 0 || j < 0){
             return 0;
         }
-
-        if(i == m-1 && j == n-1){
+        if(i == 0 && j == 0){
             return 1;
         }
 
@@ -12,18 +11,19 @@ class Solution {
             return dp[i][j];
         }
 
-        int down = func(i+1 , j , m , n , dp);
-        int right = func(i , j+1 , m , n , dp);
+        int right = func(i , j-1 , dp);
+        int down = func(i-1 , j , dp);
 
-
-        return dp[i][j] = down + right;
+        return dp[i][j] = right + down;
     }
     public int uniquePaths(int m, int n) {
-        int[][] dp = new int[m][n];
-        for(int[] row : dp){
-            Arrays.fill(row , -1);
+        int[][] dp = new int[m+1][n+1];
+        for(int i = 0 ; i < m ; i++){
+            for(int j = 0 ; j < n; j++){
+                dp[i][j] = -1;
+            }
         }
-        return func(0 , 0 , m , n , dp);
+        return func(m-1 , n-1 , dp );
         
     }
 }
